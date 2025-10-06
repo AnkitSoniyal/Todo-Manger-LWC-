@@ -1,0 +1,79 @@
+<template>
+    <lightning-card title="Daily Planner" icon-name="utility:task" class="bg-color">
+        <!-- Time & Greeting -->
+        <div class="slds-text-align_center slds-p-around_medium">
+            <h1 class="slds-text-heading_large heading-main">{currentTime}</h1>
+            <h2 class="slds-text-heading_medium heading-main">{greeting}</h2>
+            <p class="slds-text-body_regular slds-m-top_x-small heading-sub">What is your main focus today?</p>
+        </div>
+
+        <!-- Input -->
+        <div class="slds-grid slds-grid_align-center slds-m-around_medium">
+            <lightning-input class="slds-m-right_small input-box "
+                             type="text"
+                             placeholder="What's in your mind?"
+                             value={newTask}
+                             onchange={handleInputChange}>
+            </lightning-input>
+            <lightning-button variant="brand" label="+" class="add-btn" onclick={addTaskHandler}></lightning-button>
+        </div>
+
+        <!-- Tasks -->
+        <div class="slds-grid slds-wrap slds-m-top_medium">
+           
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+                <h2 class="slds-text-title_bold heading-sub">Tasks to Complete</h2>
+                <div class="slds-box slds-m-right_small">
+                    <template for:each={upcomingTasks} for:item="task">
+                        <article key={task.Id} class="slds-card slds-m-vertical_x-small task-box">
+                            <div class="slds-card__body slds-card__body_inner sldx-box slds-grid slds-grid_align-spread upcoming-bg">
+                                <span class="slds-text-title_bold task-text">{task.Name}</span>
+                                <div class="slds-button-group" role="group">
+                                    <lightning-button-icon icon-name="utility:check"
+                                                           alternative-text="Complete"
+                                                           onclick={toggleTask}
+                                                           data-id={task.Id}
+                                                           class="slds-m-right_x-small">
+                                    </lightning-button-icon>
+                                    <lightning-button-icon icon-name="utility:delete"
+                                                           alternative-text="Delete"
+                                                           onclick={deleteTaskHandler}
+                                                           data-id={task.Id}>
+                                    </lightning-button-icon>
+                                </div>
+                            </div>
+                        </article>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Completed -->
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+                <h2 class="slds-text-title_bold heading-sub">Completed Tasks</h2>
+                <div class="slds-box slds-m-left_small">
+                    <template for:each={completedTasks} for:item="task">
+                        <article key={task.Id} class="slds-card slds-m-vertical_x-small slds-theme_success task-box-success">
+                            <div class="slds-card__body slds-card__body_inner slds-grid slds-grid_align-spread">
+                                <span class="slds-text-title_bold task-text">{task.Name}</span>
+                                <div class="slds-button-group" role="group">
+                                    <lightning-button-icon icon-name="utility:close"
+                                                           alternative-text="Re-Add"
+                                                           onclick={toggleTask}
+                                                           data-id={task.Id}
+                                                           class="slds-m-right_x-small slds-button_icon-inverse">
+                                    </lightning-button-icon>
+                                    <lightning-button-icon icon-name="utility:delete"
+                                                           alternative-text="Delete"
+                                                           onclick={deleteTaskHandler}
+                                                           data-id={task.Id}
+                                                           class="slds-button_icon-inverse">
+                                    </lightning-button-icon>
+                                </div>
+                            </div>
+                        </article>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>
